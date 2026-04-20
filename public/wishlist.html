@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — CodeAlpha Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar"></nav>
+
+<div class="page-container">
+  <h1 class="page-title">❤️ My Wishlist</h1>
+  <div id="wishlist-content"></div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1400px;margin:0 auto;padding:20px 24px;border-top:1px solid rgba(255,255,255,0.1)">
+    <p>© 2026 CodeAlpha E-commerce Pro</p>
+    <div class="developer-info">Developed by <strong>MD Aiman Shafi</strong> | <a href="mailto:mdaimanshafi492@gmail.com">mdaimanshafi492@gmail.com</a></div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+  function renderWishlist() {
+    const wishlist = Wishlist.get();
+    const container = document.getElementById('wishlist-content');
+    if (!wishlist.length) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div class="icon">❤️</div>
+          <h3>Your wishlist is empty</h3>
+          <p>Save items you love for later.</p>
+          <a href="/index.html" class="btn-checkout" style="display:inline-block;width:auto;padding:12px 32px;border-radius:8px;background:var(--primary);color:white;font-weight:600">Start Shopping</a>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="wishlist-grid">
+        ${wishlist.map(item => `
+          <div class="product-card">
+            <div class="product-badge">${item.badge}</div>
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300?text=P'">
+            <div class="product-info">
+              <h3 class="product-name">${item.name}</h3>
+              <div class="product-rating">⭐ ${item.rating} (${item.reviews})</div>
+              <div class="product-price">
+                <span class="current-price">₹${item.price.toLocaleString()}</span>
+                <span class="original-price">₹${item.originalPrice.toLocaleString()}</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addWishlistItemToCart(${item.id})">Add to Cart</button>
+                <button class="btn-wishlist active" onclick="Wishlist.remove(${item.id}); renderWishlist();">❤️</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  function addWishlistItemToCart(id) {
+    const item = Wishlist.get().find(i => String(i.id) === String(id));
+    if (!item) return showToast('Unable to add item from wishlist', 'error');
+    Cart.add(item);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderNavbar();
+    renderWishlist();
+  });
+</script>
+
+</body>
+</html>

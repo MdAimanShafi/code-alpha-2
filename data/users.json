@@ -1,0 +1,30 @@
+[
+  {
+    "id": "f703073e-2797-41a7-9e5c-c07f1a442332",
+    "name": "Aiman",
+    "email": "mdaimanshafi@gmail.com",
+    "password": "Aiman@123",
+    "createdAt": "2026-04-19T18:34:22.872Z"
+  },
+  {
+    "id": "89a333f6-b39f-4ecc-b240-eb43d743c68a",
+    "name": "AI MAN",
+    "email": "ai@gmail.com",
+    "password": "Ai@123",
+    "createdAt": "2026-04-20T10:13:59.830Z"
+  },
+  {
+    "id": "9a6e70e8-2090-452e-99cf-fcb177d1449f",
+    "name": "hricha",
+    "email": "hricha@gmail.com",
+    "password": "Hricha@123",
+    "createdAt": "2026-04-20T11:10:22.515Z"
+  },
+  {
+    "id": "571a4deb-0b2e-4e7c-8319-b095a42e42d4",
+    "name": "Hricha Kumari",
+    "email": "hricha1027@gmail.com",
+    "password": "Hricha@786",
+    "createdAt": "2026-04-20T11:11:30.032Z"
+  }
+]
